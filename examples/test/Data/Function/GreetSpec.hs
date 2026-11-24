@@ -27,10 +27,10 @@ import Test.QuickCheck
 import Test.QuickCheck.Monadic
 
 myPerson ∷ Person
-myPerson = Person "Dan" 32
+myPerson = Person "Ember" 32
 
 myTuple ∷ (Text, Int)
-myTuple = ("Dan", 32)
+myTuple = ("Ember", 32)
 
 spec ∷ Spec
 spec = do
