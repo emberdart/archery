@@ -1,6 +1,6 @@
 cabal-version:      3.14
 name:               archery
-version:            0.2.0.0
+version:            0.2
 
 -- synopsis:
 description:        Playing with arrows 
@@ -83,7 +83,7 @@ library
   default-extensions: UnicodeSyntax
   hs-source-dirs:     lib
   build-depends:
-    , aeson       ^>=2.3.0
+    , aeson       ^>=2.3
     , base        ^>=4.22
     , bytestring  ^>=0.12.2
     , categories ^>=1.0.7
@@ -177,7 +177,7 @@ executable write-examples
     Data.Person
 
   build-depends:
-    , aeson       ^>=2.3.0
+    , aeson       ^>=2.3
     , archery     ^>=0.2
     , base        ^>=4.22
     , bytestring  ^>=0.12.2
@@ -199,7 +199,7 @@ test-suite test
     UnicodeSyntax
 
   build-depends:
-    , aeson                     ^>=2.3.0
+    , aeson                     ^>=2.3
     , archery                   ^>=0.2
     , base                      ^>=4.22
     , bytestring                ^>=0.12.2
@@ -207,7 +207,7 @@ test-suite test
     , directory                 ^>=1.3.9
     , filepath                  ^>=1.5.4
     , hspec                     ^>=2.11.15
-    , QuickCheck                ^>=2.18
+    , QuickCheck                ^>=2.19
     , quickcheck-text           ^>=0.1.2.1
     , text                      ^>=2.1.2
 
@@ -251,11 +251,11 @@ test-suite test-examples
     UnicodeSyntax
 
   build-depends:
-    , aeson            ^>=2.3.0
+    , aeson            ^>=2.3
     , archery          ^>=0.2
     , base             ^>=4.22
     , hspec            ^>=2.11.15
-    , QuickCheck       ^>=2.18
+    , QuickCheck       ^>=2.19
     , quickcheck-text  ^>=0.1.2.1
     , text             ^>=2.1.2
 
