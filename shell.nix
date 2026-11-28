@@ -27,7 +27,6 @@ mkShell rec {
         cabal-install
         gettext
         nodejs
-        pcre.dev
         php85
         python3
         tinycc
