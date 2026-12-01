@@ -12,6 +12,7 @@ import Data.Aeson
 import Data.Code.Haskell
 import Data.Code.JS
 import Data.Code.PHP
+import Data.Code.Python
 import Data.Code.TS
 import Data.Function.CollatzStep
 import Data.Function.Free.Abstract
@@ -46,6 +47,9 @@ spec = do
     --     describe "PHP" $ do
     --         it "is correct" $ do
     --             executeJSON (greetData :: PHP Person String) myPerson `shouldReturn` greetData myPerson
+    --     describe "Python" $ do
+    --         it "is correct" $ do
+    --             executeJSON (greetData :: Python Person String) myPerson `shouldReturn` greetData myPerson
     describe "greetTuple" $ do
         describe "HS" $ do
             describe "GHCi" $ do
@@ -91,6 +95,17 @@ spec = do
                 describe "with shorthand" $ do
                     it "is correct" $ do
                         executeJSONShorthand (greetTuple :: PHP (Text, Int) Text) myTuple `shouldReturn` greetTuple myTuple
+        describe "Python" $ do
+            describe "JSON" $ do
+                describe "with Longhand" $ do
+                    it "is correct" $ do
+                        executeJSONLonghand (greetTuple :: Python (Text, Int) Text) myTuple `shouldReturn` greetTuple myTuple
+                xdescribe "with imports" $ do
+                    it "is correct" $ do
+                        executeJSONImports (greetTuple :: Python (Text, Int) Text) myTuple `shouldReturn` greetTuple myTuple
+                describe "with shorthand" $ do
+                    it "is correct" $ do
+                        executeJSONShorthand (greetTuple :: Python (Text, Int) Text) myTuple `shouldReturn` greetTuple myTuple
         describe "TS" $ do
             describe "JSON" $ do
                 describe "with Longhand" $ do

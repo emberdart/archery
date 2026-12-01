@@ -13,6 +13,7 @@ import Data.Aeson
 import Data.Code.Haskell
 import Data.Code.JS
 import Data.Code.PHP
+import Data.Code.Python
 import Data.Code.TS
 import Data.Function.CollatzStep
 import Data.Function.Free.Abstract
@@ -106,6 +107,21 @@ xprop_PHPIsCorrectImports t = T.length t > 1 && T.all (\c -> notElem c "$\\" && 
 prop_PHPIsCorrectShorthand ∷ Text → Property
 prop_PHPIsCorrectShorthand t = T.length t > 1 && T.all (\c -> notElem c "$\\" && isPrint c && isAscii c) t ==> withNumTests 50 . monadicIO $ do
     answer <- executeJSONShorthand (isPalindrome :: PHP Text Bool) t
+    pure $ answer === isPalindrome t
+
+prop_PythonIsCorrectLonghand ∷ Text → Property
+prop_PythonIsCorrectLonghand t = T.length t > 1 && T.all (\c -> notElem c "$\\" && isPrint c && isAscii c) t ==> withNumTests 50 . monadicIO $ do
+    answer <- executeJSONLonghand (isPalindrome :: Python Text Bool) t
+    pure $ answer === isPalindrome t
+
+xprop_PythonIsCorrectImports ∷ Text → Property
+xprop_PythonIsCorrectImports t = T.length t > 1 && T.all (\c -> notElem c "$\\" && isPrint c && isAscii c) t ==> withNumTests 50 . monadicIO $ do
+    answer <- executeJSONImports (isPalindrome :: Python Text Bool) t
+    pure $ answer === isPalindrome t
+
+prop_PythonIsCorrectShorthand ∷ Text → Property
+prop_PythonIsCorrectShorthand t = T.length t > 1 && T.all (\c -> notElem c "$\\" && isPrint c && isAscii c) t ==> withNumTests 50 . monadicIO $ do
+    answer <- executeJSONShorthand (isPalindrome :: Python Text Bool) t
     pure $ answer === isPalindrome t
 
 {-}

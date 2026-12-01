@@ -13,6 +13,7 @@ import Data.Aeson
 import Data.Code.Haskell
 import Data.Code.JS
 import Data.Code.PHP
+import Data.Code.Python
 import Data.Code.TS
 import Data.Function.CollatzStep
 import Data.Function.Free.Abstract
@@ -103,6 +104,21 @@ xprop_PHPIsCorrectImports i = i >= 1 ==> withNumTests 50 . monadicIO $ do
 prop_PHPIsCorrectShorthand ∷ Natural → Property
 prop_PHPIsCorrectShorthand i = i >= 1 ==> withNumTests 50 . monadicIO $ do
     answer <- executeJSONShorthand (collatzStep :: PHP Natural Natural) i
+    pure $ answer === collatzStep i
+
+prop_PythonIsCorrectLonghand ∷ Natural → Property
+prop_PythonIsCorrectLonghand i = i >= 1 ==> withNumTests 50 . monadicIO $ do
+    answer <- executeJSONLonghand (collatzStep :: Python Natural Natural) i
+    pure $ answer === collatzStep i
+
+xprop_PythonIsCorrectImports ∷ Natural → Property
+xprop_PythonIsCorrectImports i = i >= 1 ==> withNumTests 50 . monadicIO $ do
+    answer <- executeJSONImports (collatzStep :: Python Natural Natural) i
+    pure $ answer === collatzStep i
+
+prop_PythonIsCorrectShorthand ∷ Natural → Property
+prop_PythonIsCorrectShorthand i = i >= 1 ==> withNumTests 50 . monadicIO $ do
+    answer <- executeJSONShorthand (collatzStep :: Python Natural Natural) i
     pure $ answer === collatzStep i
 
 {-}

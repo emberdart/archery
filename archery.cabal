@@ -232,6 +232,7 @@ test-suite test
     Data.Code.HaskellSpec
     Data.Code.JSSpec
     Data.Code.PHPSpec
+    Data.Code.PythonSpec
     Data.Function.Free.AbstractSpec
     Data.PrimsSpec
     Data.PrimsIOSpec

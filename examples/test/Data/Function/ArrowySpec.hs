@@ -14,6 +14,7 @@ import Data.Aeson
 import Data.Code.Haskell
 import Data.Code.JS
 import Data.Code.PHP
+import Data.Code.Python
 import Data.Code.TS
 import Data.Function.Arrowy
 import Data.Function.CollatzStep
@@ -86,6 +87,20 @@ spec = do
                     it "is correct" $ do
                         executeJSONShorthand (arrowy :: PHP Text Text) "abc123" `shouldReturn` "ww"
                         executeJSONShorthand (arrowy :: PHP Text Text) "pwd123" `shouldReturn` "ww"
+        describe "Python" $ do
+            describe "JSON" $ do
+                describe "with Longhand" $ do
+                    it "is correct" $ do
+                        executeJSONLonghand (arrowy :: Python Text Text) "abc123" `shouldReturn` "ww"
+                        executeJSONLonghand (arrowy :: Python Text Text) "pwd123" `shouldReturn` "ww"
+                xdescribe "with imports" $ do
+                    it "is correct" $ do
+                        executeJSONImports (arrowy :: Python Text Text) "abc123" `shouldReturn` "ww"
+                        executeJSONImports (arrowy :: Python Text Text) "pwd123" `shouldReturn` "ww"
+                describe "with shorthand" $ do
+                    it "is correct" $ do
+                        executeJSONShorthand (arrowy :: Python Text Text) "abc123" `shouldReturn` "ww"
+                        executeJSONShorthand (arrowy :: Python Text Text) "pwd123" `shouldReturn` "ww"
         describe "TS" $ do
             describe "JSON" $ do
                 describe "with Longhand" $ do

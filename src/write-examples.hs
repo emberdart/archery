@@ -15,6 +15,7 @@ import Data.ByteString.Lazy.Char8           qualified as BSL
 import Data.Code.Haskell
 import Data.Code.JS
 import Data.Code.PHP
+import Data.Code.Python
 import Data.Code.TS
 import Data.Foldable
 -- import Data.Function.Arrowy
@@ -316,6 +317,82 @@ main = do
                     BSL.writeFile "data/examples/programs/shorthand/php/askName.php" $ renderProgramShorthand (askName :: PHP () ())
                     BSL.writeFile "data/examples/programs/shorthand/php/helloWorld.php" $ renderProgramShorthand (helloWorld :: PHP () ())
                     BSL.writeFile "data/examples/programs/shorthand/php/reverseInput.php" $ renderProgramShorthand (revInputProgram :: PHP () ())
+
+    do -- Python
+        do -- St
+            do -- LH
+                do -- lib
+                    mkdirp "data/examples/statements/longhand/python/lib"
+
+                    -- BSL.writeFile "data/examples/statements/longhand/python/lib/Arrowy.py" $ renderStatementLonghand (arrowy :: Python Text Text)
+                    BSL.writeFile "data/examples/statements/longhand/python/lib/CollatzStep.py" $ renderStatementLonghand (collatzStep :: Python Int Int)
+                    BSL.writeFile "data/examples/statements/longhand/python/lib/IsPalindrome.py" $ renderStatementLonghand (isPalindrome :: Python Text Bool)
+                    BSL.writeFile "data/examples/statements/longhand/python/lib/GreetTuple.py" $ renderStatementLonghand (greetTuple :: Python (Text, Int) Text)
+                do -- src
+                    mkdirp "data/examples/statements/longhand/python/src"
+
+                    BSL.writeFile "data/examples/statements/longhand/python/src/askName.py" $ renderStatementLonghand (askName :: Python () ())
+                    BSL.writeFile "data/examples/statements/longhand/python/src/helloWorld.py" $ renderStatementLonghand (helloWorld :: Python () ())
+                    BSL.writeFile "data/examples/statements/longhand/python/src/reverseInput.py" $ renderStatementLonghand (revInputProgram :: Python () ())
+            do -- SH
+                do -- lib
+                    mkdirp "data/examples/statements/shorthand/python/lib"
+
+                    -- BSL.writeFile "data/examples/statements/shorthand/python/lib/arrowy.py" $ renderStatementShorthand (arrowy :: Python Text Text)
+                    BSL.writeFile "data/examples/statements/shorthand/python/lib/collatzStep.py" $ renderStatementShorthand (collatzStep :: Python Int Int)
+                    BSL.writeFile "data/examples/statements/shorthand/python/lib/isPalindrome.py" $ renderStatementShorthand (isPalindrome :: Python Text Bool)
+                    BSL.writeFile "data/examples/statements/shorthand/python/lib/greetTuple.py" $ renderStatementShorthand (greetTuple :: Python (Text, Int) Text)
+                do -- src
+                    mkdirp "data/examples/statements/shorthand/python/src"
+
+                    BSL.writeFile "data/examples/statements/shorthand/python/src/askName.py" $ renderStatementShorthand (askName :: Python () ())
+                    BSL.writeFile "data/examples/statements/shorthand/python/src/helloWorld.py" $ renderStatementShorthand (helloWorld :: Python () ())
+                    BSL.writeFile "data/examples/statements/shorthand/python/src/reverseInput.py" $ renderStatementShorthand (revInputProgram :: Python () ())
+        do -- Pr
+            do -- Im
+                do -- lib
+                    mkdirp "data/examples/libraries/imports/python"
+                    -- traverse (\(fileName, fileContent) -> BSL.writeFile fileName fileContent) . first ("data/examples/libraries/imports/python/arrowy/" <>) $ renderLibraryImports (arrowy :: Python Text Text)
+                    -- traverse (\(fileName, fileContent) -> BSL.writeFile fileName fileContent) . first ("data/examples/libraries/imports/python/collatzStep/" <>) $ renderLibraryImports (collatzStep :: Python Int Int)
+                    -- BSL.writeFile "data/examples/libraries/imports/python/Arrow.py" $ renderLibraryImports (arrowy :: Python Text Text)
+                    -- BSL.writeFile "data/examples/libraries/imports/python/CollatzStep.py" $ renderLibraryImports (collatzStep :: Python Int Int)
+                    -- BSL.writeFile "data/examples/libraries/imports/python/IsPalindrome.py" $ renderLibraryImports (isPalindrome :: Python Text Bool)
+                    -- BSL.writeFile "data/examples/libraries/imports/python/GreetTuple.py" $ renderLibraryImports (greetTuple :: Python (Text, Int) Text)
+                do -- src
+                    mkdirp "data/examples/programs/imports/python"
+
+                    BSL.writeFile "data/examples/programs/imports/python/askName.py" $ renderProgramImports (askName :: Python () ())
+                    BSL.writeFile "data/examples/programs/imports/python/helloWorld.py" $ renderProgramImports (helloWorld :: Python () ())
+                    BSL.writeFile "data/examples/programs/imports/python/reverseInput.py" $ renderProgramImports (revInputProgram :: Python () ())
+            do -- LH
+                do -- lib
+                    mkdirp "data/examples/libraries/longhand/python"
+
+                    -- BSL.writeFile "data/examples/libraries/longhand/python/Arrowy.py" $ renderLibraryLonghand (arrowy :: Python Text Text)
+                    -- BSL.writeFile "data/examples/libraries/longhand/python/CollatzStep.py" $ renderLibraryLonghand (collatzStep :: Python Int Int)
+                    -- BSL.writeFile "data/examples/libraries/longhand/python/IsPalindrome.py" $ renderLibraryLonghand (isPalindrome :: Python Text Bool)
+                    -- BSL.writeFile "data/examples/libraries/longhand/python/GreetTuple.py" $ renderLibraryLonghand (greetTuple :: Python (Text, Int) Text)
+                do -- src
+                    mkdirp "data/examples/programs/longhand/python"
+
+                    BSL.writeFile "data/examples/programs/longhand/python/askName.py" $ renderProgramLonghand (askName :: Python () ())
+                    BSL.writeFile "data/examples/programs/longhand/python/helloWorld.py" $ renderProgramLonghand (helloWorld :: Python () ())
+                    BSL.writeFile "data/examples/programs/longhand/python/reverseInput.py" $ renderProgramLonghand (revInputProgram :: Python () ())
+            do -- SH
+                do -- lib
+                    mkdirp "data/examples/libraries/shorthand/python"
+
+                    -- BSL.writeFile "data/examples/libraries/shorthand/python/Arrowy.py" $ renderLibraryShorthand (arrowy :: Python Text Text)
+                    -- BSL.writeFile "data/examples/libraries/shorthand/python/CollatzStep.py" $ renderLibraryShorthand (collatzStep :: Python Int Int)
+                    -- BSL.writeFile "data/examples/libraries/shorthand/python/IsPalindrome.py" $ renderLibraryShorthand (isPalindrome :: Python Text Bool)
+                    -- BSL.writeFile "data/examples/libraries/shorthand/python/GreetTuple.py" $ renderLibraryShorthand (greetTuple :: Python (Text, Int) Text)
+                do -- src
+                    mkdirp "data/examples/programs/shorthand/python"
+
+                    BSL.writeFile "data/examples/programs/shorthand/python/askName.py" $ renderProgramShorthand (askName :: Python () ())
+                    BSL.writeFile "data/examples/programs/shorthand/python/helloWorld.py" $ renderProgramShorthand (helloWorld :: Python () ())
+                    BSL.writeFile "data/examples/programs/shorthand/python/reverseInput.py" $ renderProgramShorthand (revInputProgram :: Python () ())
+
     do -- TS
         do -- St
             do -- LH
