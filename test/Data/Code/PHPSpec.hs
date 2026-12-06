@@ -16,7 +16,7 @@ import Control.Category.Primitive.Console
 import Control.Category.Primitive.Curried
 import Control.Category.Primitive.Extra
 import Control.Category.Primitive.File
-import Control.Category.Primitive.String
+import Control.Category.Primitive.Text
 import Control.Category.Strong
 import Control.Category.Symmetric
 import Data.Code.PHP
@@ -121,15 +121,15 @@ spec = parallel . describe "PHP" $ do
                 it "not equal" $
                     executeJSONLonghand (eq :: PHP (Text, Text) Bool) ("a", "b") `shouldReturn` False
             it "reverses string" $
-                executeJSONLonghand (reverseString :: PHP Text Text) "abc" `shouldReturn` "cba"
+                executeJSONLonghand (reverseText :: PHP Text Text) "abc" `shouldReturn` "cba"
         describe "primitiveconsole" $ pure ()
         describe "primitive extra" $ do
             it "converts int to string" $
                 executeJSONLonghand (intToString :: PHP Int Text) 1 `shouldReturn` "1"
             it "concats string" $
-                executeJSONLonghand (concatString :: PHP (Text, Text) Text) ("a", "b") `shouldReturn` "ab"
+                executeJSONLonghand (concatText :: PHP (Text, Text) Text) ("a", "b") `shouldReturn` "ab"
             it "returns const string" $ do
-                executeJSONLonghand (constString "a" :: PHP () Text) () `shouldReturn` "a"
+                executeJSONLonghand (constText "a" :: PHP () Text) () `shouldReturn` "a"
         describe "numeric" $ do
             it "returns const int" $ do
                 executeJSONLonghand (num 1 :: PHP () Int) () `shouldReturn` 1
@@ -232,15 +232,15 @@ spec = parallel . describe "PHP" $ do
                 it "not equal" $
                     executeJSONImports (eq :: PHP (Text, Text) Bool) ("a", "b") `shouldReturn` False
             it "reverses string" $
-                executeJSONImports (reverseString :: PHP Text Text) "abc" `shouldReturn` "cba"
+                executeJSONImports (reverseText :: PHP Text Text) "abc" `shouldReturn` "cba"
         describe "primitiveconsole" $ pure ()
         describe "primitive extra" $ do
             it "converts int to string" $
                 executeJSONImports (intToString :: PHP Int Text) 1 `shouldReturn` "1"
             it "concats string" $
-                executeJSONImports (concatString :: PHP (Text, Text) Text) ("a", "b") `shouldReturn` "ab"
+                executeJSONImports (concatText :: PHP (Text, Text) Text) ("a", "b") `shouldReturn` "ab"
             it "returns const string" $ do
-                executeJSONImports (constString "a" :: PHP () Text) () `shouldReturn` "a"
+                executeJSONImports (constText "a" :: PHP () Text) () `shouldReturn` "a"
         describe "numeric" $ do
             it "returns const int" $ do
                 executeJSONImports (num 1 :: PHP () Int) () `shouldReturn` 1
@@ -343,15 +343,15 @@ spec = parallel . describe "PHP" $ do
                 it "not equal" $
                     executeJSONShorthand (eq :: PHP (Text, Text) Bool) ("a", "b") `shouldReturn` False
             it "reverses string" $
-                executeJSONShorthand (reverseString :: PHP Text Text) "abc" `shouldReturn` "cba"
+                executeJSONShorthand (reverseText :: PHP Text Text) "abc" `shouldReturn` "cba"
         describe "primitiveconsole" $ pure ()
         describe "primitive extra" $ do
             it "converts int to string" $
                 executeJSONShorthand (intToString :: PHP Int Text) 1 `shouldReturn` "1"
             it "concats string" $
-                executeJSONShorthand (concatString :: PHP (Text, Text) Text) ("a", "b") `shouldReturn` "ab"
+                executeJSONShorthand (concatText :: PHP (Text, Text) Text) ("a", "b") `shouldReturn` "ab"
             it "returns const string" $ do
-                executeJSONShorthand (constString "a" :: PHP () Text) () `shouldReturn` "a"
+                executeJSONShorthand (constText "a" :: PHP () Text) () `shouldReturn` "a"
         describe "numeric" $ do
             it "returns const int" $ do
                 executeJSONShorthand (num 1 :: PHP () Int) () `shouldReturn` 1

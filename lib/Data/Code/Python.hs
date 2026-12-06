@@ -23,7 +23,7 @@ import Control.Category.Primitive.Bool
 import Control.Category.Primitive.Console
 import Control.Category.Primitive.Extra
 import Control.Category.Primitive.File
-import Control.Category.Primitive.String
+import Control.Category.Primitive.Text
 import Control.Category.Strong
 import Control.Category.Symmetric
 import Control.Exception                          hiding (bracket)
@@ -483,12 +483,12 @@ instance PrimitiveBool Python where
 
 
 instance PrimitiveConsole Python where
-    outputString = Python $ Code {
+    outputText = Python $ Code {
         _externalImports = [],
         _internalImports = [
             ("Control\\Category\\Primitive\\Console", [
                 Function {
-                    _name = "outputString",
+                    _name = "outputText",
                     _typeFrom = "string",
                     _typeTo = "void",
                     _fnShorthand = "print",
@@ -496,15 +496,15 @@ instance PrimitiveConsole Python where
                 }
             ])
         ],
-        _shorthand = "outputString",
+        _shorthand = "outputText",
         _longhand = "lambda x: print(x)"
     }
-    inputString = Python $ Code {
+    inputText = Python $ Code {
         _externalImports = [],
         _internalImports = [
             ("Control\\Category\\Primitive\\Console", [
                 Function {
-                    _name = "inputString",
+                    _name = "inputText",
                     _typeFrom = "void",
                     _typeTo = "string",
                     _fnShorthand = "lambda x: (_ for _ in ()).throw(UserWarning(\"TODO how do you get it?\"))",
@@ -512,7 +512,7 @@ instance PrimitiveConsole Python where
                 }
             ])
         ],
-        _shorthand = "inputString",
+        _shorthand = "inputText",
         _longhand = "lambda x: (_ for _ in ()).throw(UserWarning(\"TODO how do you get it?\"))"
     }
 
@@ -535,12 +535,12 @@ instance PrimitiveExtra Python where
         _shorthand = "intToString",
         _longhand = "lambda x: str(x)"
     }
-    concatString = Python $ Code {
+    concatText = Python $ Code {
         _externalImports = [],
         _internalImports = [
             ("Control\\Category\\Primitive\\Extra", [
                 Function {
-                    _name = "concatString",
+                    _name = "concatText",
                     _typeFrom = "[string, string]",
                     _typeTo = "string",
                     _fnShorthand = "lambda x: x[0] + x[1]",
@@ -549,10 +549,10 @@ instance PrimitiveExtra Python where
                 ]
             )
             ],
-        _shorthand = "concatString",
+        _shorthand = "concatText",
         _longhand = "lambda x: x[0] + x[1]"
     }
-    constString t = Python $ Code {
+    constText t = Python $ Code {
         _externalImports = [],
         _internalImports = [],
         _shorthand = "lambda x: \"" <> BSL.fromStrict (TE.encodeUtf8 t) <> "\"",
@@ -598,13 +598,13 @@ instance PrimitiveFile Python where
         _longhand = "lambda x: Path(x[0]).write_text(x[1])"
     }
 
-instance PrimitiveString Python where
-    reverseString = Python $ Code {
+instance PrimitiveText Python where
+    reverseText = Python $ Code {
         _externalImports = [],
         _internalImports = [
             ("Control\\Category\\Primitive\\String", [
                 Function {
-                    _name = "reverseString",
+                    _name = "reverseText",
                     _typeFrom = "string",
                     _typeTo = "string",
                     _fnShorthand = "lambda x: x[::-1]",
@@ -613,7 +613,7 @@ instance PrimitiveString Python where
                 ]
             )
             ],
-        _shorthand = "reverseString",
+        _shorthand = "reverseText",
         _longhand = "lambda x: x[::-1]"
     }
 

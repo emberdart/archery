@@ -13,7 +13,7 @@ import Data.Text (Text)
 import Prelude                          hiding (id, (.))
 
 greetWith ∷ (Category cat, Cartesian cat, Strong cat, Symmetric cat, PrimitiveExtra cat) ⇒ cat a Text → cat a Int → cat a Text
-greetWith nameSelector ageSelector = concatString . second' intToString . first' concatString . first' swap . reassoc . second' (second' ageSelector) . second' (first' nameSelector) . first' (constString " is ") . second' copy . copy
+greetWith nameSelector ageSelector = concatText . second' intToString . first' concatText . first' swap . reassoc . second' (second' ageSelector) . second' (first' nameSelector) . first' (constText " is ") . second' copy . copy
 
 -- greetData ∷ (Category cat, Cartesian cat, Strong cat, Symmetric cat) ⇒ cat Person Text
 -- greetData = greetWith (get "name") (get "age")

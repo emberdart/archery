@@ -5,10 +5,11 @@
 module Data.Person (Person(..)) where
 
 import Data.Aeson
+import Data.Text (Text)
 import GHC.Generics
 
 data Person = Person {
-    personName :: String,
+    personName :: Text,
     personAge  :: Int
 }
     deriving stock (Eq, Show, Generic)

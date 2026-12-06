@@ -12,38 +12,38 @@ import Data.Text                          (Text)
 
 arrowyIO ∷ (PrimitiveExtra cat, PrimitiveConsole cat, ArrowChoice cat) ⇒ cat () ()
 arrowyIO = proc () -> do
-    askName <- constString "Please enter your name." -< ()
-    outputString -< askName
-    name <- inputString -< ()
-    askPw <- constString "And your password:" -< ()
-    outputString -< askPw
-    pwd <- inputString -< ()
-    end <- constString "!" -< ()
+    askName <- constText "Please enter your name." -< ()
+    outputText -< askName
+    name <- inputText -< ()
+    askPw <- constText "And your password:" -< ()
+    outputText -< askPw
+    pwd <- inputText -< ()
+    end <- constText "!" -< ()
     if (eq (pwd, "pwd123"))
     then do
-        begin <- constString "Yeah: " -< ()
-        middle <- concatString -< (begin, name)
-        ret <- concatString -< (middle, end)
-        outputString -< ret
+        begin <- constText "Yeah: " -< ()
+        middle <- concatText -< (begin, name)
+        ret <- concatText -< (middle, end)
+        outputText -< ret
     else do
-        begin <- constString "Nah: " -< ()
-        middle <- concatString -< (begin, name)
-        ret <- concatString -< (middle, end)
-        outputString -< ret
+        begin <- constText "Nah: " -< ()
+        middle <- concatText -< (begin, name)
+        ret <- concatText -< (middle, end)
+        outputText -< ret
 
 
 arrowy ∷ (ArrowChoice cat, PrimitiveExtra cat) ⇒ cat Text Text
 arrowy = proc _pwd -> do
-    end <- constString "!" -< ()
+    end <- constText "!" -< ()
     -- if (eq (pwd, "pwd123"))
     -- then do
-    --     begin <- constString "Yeah: " -< ()
-    --     ret <- concatString -< (begin, end)
+    --     begin <- constText "Yeah: " -< ()
+    --     ret <- concatText -< (begin, end)
     --     returnA -< ret
     -- else do
-    begin <- constString "Nah: " -< ()
-    ret <- concatString -< (begin, end)
+    begin <- constText "Nah: " -< ()
+    ret <- concatText -< (begin, end)
     returnA -< ret
 -- applyDemo :: cat () Text
 -- applyDemo = proc () -> dokoolsound
---     concatString (concatString (constString "Wonderful! You're in, ", constString "Bob"), constString "!") -< ()
+--     concatText (concatText (constText "Wonderful! You're in, ", constText "Bob"), constText "!") -< ()

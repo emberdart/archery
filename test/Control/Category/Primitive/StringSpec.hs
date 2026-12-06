@@ -1,7 +1,7 @@
-module Control.Category.Primitive.StringSpec (spec) where
+module Control.Category.Primitive.TextSpec (spec) where
 
 import Control.Arrow                     (Kleisli (..))
-import Control.Category.Primitive.String
+import Control.Category.Primitive.Text
 import Data.Text.Arbitrary                         (Text)
 import Data.Text                         qualified as T
 import Test.Hspec
@@ -12,12 +12,12 @@ import Test.QuickCheck.Monadic
 spec ∷ Spec
 spec = parallel . describe "Abstract" $ do
     describe "function arrow" $ do
-        describe "reverseString" .
-            prop "reverses" $ \(x :: Text) -> reverseString x === T.reverse x
+        describe "reverseText" .
+            prop "reverses" $ \(x :: Text) -> reverseText x === T.reverse x
 
     describe "Kleisli" $ do
-        describe "reverseString" .
+        describe "reverseText" .
             prop "reverses" $ \(x :: Text) -> monadicIO $ do
-                a <- runKleisli reverseString x
+                a <- runKleisli reverseText x
                 let b = T.reverse x
                 pure $ a === b

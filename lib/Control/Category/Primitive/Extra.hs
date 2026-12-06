@@ -8,16 +8,16 @@ import Data.Text (Text)
 
 class PrimitiveExtra cat where
     intToString :: cat Int Text
-    concatString :: cat (Text, Text) Text
-    constString :: Text → cat a Text
+    concatText :: cat (Text, Text) Text
+    constText :: Text → cat a Text
 
 instance PrimitiveExtra (->) where
     intToString = T.show
-    concatString = uncurry (<>)
-    constString = const
+    concatText = uncurry (<>)
+    constText = const
 
 instance Monad m ⇒ PrimitiveExtra (Kleisli m) where
     intToString = Kleisli $ pure . T.show
-    concatString = Kleisli $ pure . uncurry (<>)
-    constString = Kleisli . const . pure
+    concatText = Kleisli $ pure . uncurry (<>)
+    constText = Kleisli . const . pure
 

@@ -8,7 +8,7 @@ module Data.Prims (Prims(..)) where
 import Control.Category.Interpret
 import Control.Category.Primitive.Bool
 import Control.Category.Primitive.Extra
-import Control.Category.Primitive.String
+import Control.Category.Primitive.Text
 import Data.Aeson
 import Data.Function.Free.Abstract
 import Data.Text                          (Text)
@@ -53,17 +53,17 @@ instance FromJSON (Prims () Text) where
 instance PrimitiveBool (FreeFunc Prims) where
     eq = Lift Equal
 
-instance PrimitiveString (FreeFunc Prims) where
-    reverseString = Lift ReverseString
+instance PrimitiveText (FreeFunc Prims) where
+    reverseText = Lift ReverseString
 
 instance PrimitiveExtra (FreeFunc Prims) where
     intToString = Lift IntToString
-    concatString = Lift ConcatString
-    constString s = Lift (ConstString s)
+    concatText = Lift ConcatString
+    constText s = Lift (ConstString s)
 
-instance (PrimitiveBool cat, PrimitiveString cat, PrimitiveExtra cat) ⇒ Interpret Prims cat where
+instance (PrimitiveBool cat, PrimitiveText cat, PrimitiveExtra cat) ⇒ Interpret Prims cat where
     interpret Equal           = eq
-    interpret ReverseString   = reverseString
+    interpret ReverseString   = reverseText
     interpret IntToString     = intToString
-    interpret ConcatString    = concatString
-    interpret (ConstString s) = constString s
+    interpret ConcatString    = concatText
+    interpret (ConstString s) = constText s

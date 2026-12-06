@@ -34,7 +34,7 @@ import Control.Category.Primitive.Bool
 import Control.Category.Primitive.Console
 import Control.Category.Primitive.Extra
 import Control.Category.Primitive.File
-import Control.Category.Primitive.String
+import Control.Category.Primitive.Text
 import Control.Category.Strong
 import Control.Category.Symmetric
 import Control.Exception                          hiding (bracket)
@@ -594,14 +594,14 @@ instance PrimitiveBool HS where
     }
 
 instance PrimitiveConsole HS where
-    outputString = HS $ Code {
+    outputText = HS $ Code {
         _externalImports = [
             ("Control.Arrow", ["Kleisli(..)"])
         ],
         _internalImports = [
             ("Control.Category.Primitive.Bool", [
                 Function {
-                    _name = "outputString",
+                    _name = "outputText",
                     _typeFrom = "String",
                     _typeTo = "IO ()",
                     _fnShorthand = "Kleisli putStr",
@@ -609,17 +609,17 @@ instance PrimitiveConsole HS where
                 }
             ])
         ],
-        _shorthand = "outputString",
+        _shorthand = "outputText",
         _longhand = "Kleisli putStr"
     }
-    inputString = HS $ Code {
+    inputText = HS $ Code {
         _externalImports = [
             ("Control.Arrow", ["Kleisli(..)"])
         ],
         _internalImports = [
             ("Control.Category.Primitive.Console", [
                 Function {
-                    _name = "inputString",
+                    _name = "inputText",
                     _typeFrom = "()",
                     _typeTo = "IO String",
                     _fnShorthand = "Kleisli (const getContents)",
@@ -627,7 +627,7 @@ instance PrimitiveConsole HS where
                 }
             ])
         ],
-        _shorthand = "inputString",
+        _shorthand = "inputText",
         _longhand = "Kleisli (const getContents)"
     }
 
@@ -649,12 +649,12 @@ instance PrimitiveExtra HS where
         _shorthand = "intToString",
         _longhand = "show"
     }
-    concatString = HS $ Code {
+    concatText = HS $ Code {
         _externalImports = [],
         _internalImports = [
             ("Control.Category.Primitive.Extra", [
                 Function {
-                    _name = "concatString",
+                    _name = "concatText",
                     _typeFrom = "(String, String)",
                     _typeTo = "String",
                     _fnShorthand = "uncurry (<>)",
@@ -663,10 +663,10 @@ instance PrimitiveExtra HS where
                 ]
             )
             ],
-        _shorthand = "concatString",
+        _shorthand = "concatText",
         _longhand = "uncurry (<>)"
     }
-    constString s = HS $ Code {
+    constText s = HS $ Code {
         _externalImports = [],
         _internalImports = [],
         _shorthand = "const \"" <> BSL.fromStrict (TE.encodeUtf8 s) <> "\"",
@@ -717,15 +717,15 @@ instance PrimitiveFile HS where
         _longhand = "(Kleisli $ liftIO . uncurry writeFile)"
     }
 
-instance PrimitiveString HS where
-    reverseString = HS $ Code {
+instance PrimitiveText HS where
+    reverseText = HS $ Code {
         _externalImports = [
             ("Control.Arrow", ["arr"])
         ],
         _internalImports = [
-            ("Control.Category.Primitive.String", [
+            ("Control.Category.Primitive.Text", [
                 Function {
-                    _name = "reverseString",
+                    _name = "reverseText",
                     _typeFrom = "String",
                     _typeTo = "String",
                     _fnShorthand = "arr reverse",
@@ -734,7 +734,7 @@ instance PrimitiveString HS where
                 ]
             )
             ],
-        _shorthand = "reverseString",
+        _shorthand = "reverseText",
         _longhand = "arr reverse"
     }
 

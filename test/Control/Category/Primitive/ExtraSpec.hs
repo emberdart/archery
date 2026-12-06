@@ -12,13 +12,13 @@ spec = parallel . describe "Extra" $ do
         it "should cast int to string" $
             intToString 1 `shouldBe` "1"
         it "should concat two strings" $
-            concatString ("hello ", "world") `shouldBe` "hello world"
+            concatText ("hello ", "world") `shouldBe` "hello world"
         it "should produce a constant string" $
-            constString "a" () `shouldBe` "a"
+            constText "a" () `shouldBe` "a"
     describe "Kleisli" $ do
         it "should cast int to string" $ do
             runKleisli intToString 1 `shouldReturn` "1"
         it "should concat two strings" $
-            runKleisli concatString ("hello ", "world") `shouldReturn` "hello world"
+            runKleisli concatText ("hello ", "world") `shouldReturn` "hello world"
         it "should produce a constant string" $
-            runKleisli (constString "a") () `shouldReturn` "a"
+            runKleisli (constText "a") () `shouldReturn` "a"

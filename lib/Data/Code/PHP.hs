@@ -24,7 +24,7 @@ import Control.Category.Primitive.Bool
 import Control.Category.Primitive.Console
 import Control.Category.Primitive.Extra
 import Control.Category.Primitive.File
-import Control.Category.Primitive.String
+import Control.Category.Primitive.Text
 import Control.Category.Strong
 import Control.Category.Symmetric
 import Control.Exception                          hiding (bracket)
@@ -492,12 +492,12 @@ instance PrimitiveBool PHP where
 
 
 instance PrimitiveConsole PHP where
-    outputString = PHP $ Code {
+    outputText = PHP $ Code {
         _externalImports = [],
         _internalImports = [
             ("Control\\Category\\Primitive\\Console", [
                 Function {
-                    _name = "outputString",
+                    _name = "outputText",
                     _typeFrom = "string",
                     _typeTo = "void",
                     _fnShorthand = "echo",
@@ -505,15 +505,15 @@ instance PrimitiveConsole PHP where
                 }
             ])
         ],
-        _shorthand = "$outputString",
+        _shorthand = "$outputText",
         _longhand = "fn($x) => echo $x"
     }
-    inputString = PHP $ Code {
+    inputText = PHP $ Code {
         _externalImports = [],
         _internalImports = [
             ("Control\\Category\\Primitive\\Console", [
                 Function {
-                    _name = "inputString",
+                    _name = "inputText",
                     _typeFrom = "void",
                     _typeTo = "string",
                     _fnShorthand = "fn($x) => { throw new Exception(\"TODO how do you get it?\"); }",
@@ -521,7 +521,7 @@ instance PrimitiveConsole PHP where
                 }
             ])
         ],
-        _shorthand = "$inputString",
+        _shorthand = "$inputText",
         _longhand = "fn($x) => { throw new Exception(\"TODO how do you get it?\"); }"
     }
 
@@ -544,12 +544,12 @@ instance PrimitiveExtra PHP where
         _shorthand = "$intToString",
         _longhand = "fn($x) => (string)$x"
     }
-    concatString = PHP $ Code {
+    concatText = PHP $ Code {
         _externalImports = [],
         _internalImports = [
             ("Control\\Category\\Primitive\\Extra", [
                 Function {
-                    _name = "concatString",
+                    _name = "concatText",
                     _typeFrom = "[string, string]",
                     _typeTo = "string",
                     _fnShorthand = "fn($x) => $x[0] . $x[1]",
@@ -558,10 +558,10 @@ instance PrimitiveExtra PHP where
                 ]
             )
             ],
-        _shorthand = "$concatString",
+        _shorthand = "$concatText",
         _longhand = "fn($x) => $x[0] . $x[1]"
     }
-    constString t = PHP $ Code {
+    constText t = PHP $ Code {
         _externalImports = [],
         _internalImports = [],
         _shorthand = "fn($x) => \"" <> BSL.fromStrict (TE.encodeUtf8 t) <> "\"",
@@ -604,13 +604,13 @@ instance PrimitiveFile PHP where
         _longhand = "fn($x) => file_put_contents($x[0], $x[1])"
     }
 
-instance PrimitiveString PHP where
-    reverseString = PHP $ Code {
+instance PrimitiveText PHP where
+    reverseText = PHP $ Code {
         _externalImports = [],
         _internalImports = [
             ("Control\\Category\\Primitive\\String", [
                 Function {
-                    _name = "reverseString",
+                    _name = "reverseText",
                     _typeFrom = "string",
                     _typeTo = "string",
                     _fnShorthand = "strrev",
@@ -619,7 +619,7 @@ instance PrimitiveString PHP where
                 ]
             )
             ],
-        _shorthand = "$reverseString",
+        _shorthand = "$reverseText",
         _longhand = "fn($x) => strrev($x)"
     }
 

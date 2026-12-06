@@ -16,7 +16,7 @@ import Control.Category.Primitive.Console
 import Control.Category.Primitive.Curried
 import Control.Category.Primitive.Extra
 import Control.Category.Primitive.File
-import Control.Category.Primitive.String
+import Control.Category.Primitive.Text
 import Control.Category.Strong
 import Control.Category.Symmetric
 import Data.Code.JS
@@ -119,15 +119,15 @@ spec = parallel . describe "JS" $ do
                 it "not equal" $
                     executeJSONLonghand (eq :: JS (Text, Text) Bool) ("a", "b") `shouldReturn` False
             it "reverses string" $
-                executeJSONLonghand (reverseString :: JS Text Text) "abc" `shouldReturn` "cba"
+                executeJSONLonghand (reverseText :: JS Text Text) "abc" `shouldReturn` "cba"
         describe "primitiveconsole" $ pure ()
         describe "primitive extra" $ do
             it "converts int to string" $
                 executeJSONLonghand (intToString :: JS Int Text) 1 `shouldReturn` "1"
             it "concats string" $
-                executeJSONLonghand (concatString :: JS (Text, Text) Text) ("a", "b") `shouldReturn` "ab"
+                executeJSONLonghand (concatText :: JS (Text, Text) Text) ("a", "b") `shouldReturn` "ab"
             it "returns const string" $ do
-                executeJSONLonghand (constString "a" :: JS () Text) () `shouldReturn` "a"
+                executeJSONLonghand (constText "a" :: JS () Text) () `shouldReturn` "a"
         describe "numeric" $ do
             it "returns const int" $ do
                 executeJSONLonghand (num 1 :: JS () Int) () `shouldReturn` 1
@@ -230,15 +230,15 @@ spec = parallel . describe "JS" $ do
                 it "not equal" $
                     executeJSONImports (eq :: JS (Text, Text) Bool) ("a", "b") `shouldReturn` False
             it "reverses string" $
-                executeJSONImports (reverseString :: JS Text Text) "abc" `shouldReturn` "cba"
+                executeJSONImports (reverseText :: JS Text Text) "abc" `shouldReturn` "cba"
         describe "primitiveconsole" $ pure ()
         describe "primitive extra" $ do
             it "converts int to string" $
                 executeJSONImports (intToString :: JS Int Text) 1 `shouldReturn` "1"
             it "concats string" $
-                executeJSONImports (concatString :: JS (Text, Text) Text) ("a", "b") `shouldReturn` "ab"
+                executeJSONImports (concatText :: JS (Text, Text) Text) ("a", "b") `shouldReturn` "ab"
             it "returns const string" $ do
-                executeJSONImports (constString "a" :: JS () Text) () `shouldReturn` "a"
+                executeJSONImports (constText "a" :: JS () Text) () `shouldReturn` "a"
         describe "numeric" $ do
             it "returns const int" $ do
                 executeJSONImports (num 1 :: JS () Int) () `shouldReturn` 1
@@ -341,15 +341,15 @@ spec = parallel . describe "JS" $ do
                 it "not equal" $
                     executeJSONShorthand (eq :: JS (Text, Text) Bool) ("a", "b") `shouldReturn` False
             it "reverses string" $
-                executeJSONShorthand (reverseString :: JS Text Text) "abc" `shouldReturn` "cba"
+                executeJSONShorthand (reverseText :: JS Text Text) "abc" `shouldReturn` "cba"
         describe "primitiveconsole" $ pure ()
         describe "primitive extra" $ do
             it "converts int to string" $
                 executeJSONShorthand (intToString :: JS Int Text) 1 `shouldReturn` "1"
             it "concats string" $
-                executeJSONShorthand (concatString :: JS (Text, Text) Text) ("a", "b") `shouldReturn` "ab"
+                executeJSONShorthand (concatText :: JS (Text, Text) Text) ("a", "b") `shouldReturn` "ab"
             it "returns const string" $ do
-                executeJSONShorthand (constString "a" :: JS () Text) () `shouldReturn` "a"
+                executeJSONShorthand (constText "a" :: JS () Text) () `shouldReturn` "a"
         describe "numeric" $ do
             it "returns const int" $ do
                 executeJSONShorthand (num 1 :: JS () Int) () `shouldReturn` 1

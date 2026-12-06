@@ -8,9 +8,9 @@ import Data.Text              (Text)
 import Data.Text.IO           qualified as TIO
 
 class PrimitiveConsole cat where
-    outputString :: cat Text ()
-    inputString :: cat () Text
+    outputText :: cat Text ()
+    inputText :: cat () Text
 
 instance MonadIO m ⇒ PrimitiveConsole (Kleisli m) where
-    outputString = Kleisli (liftIO . TIO.putStrLn)
-    inputString = Kleisli (const . liftIO $ TIO.getLine)
+    outputText = Kleisli (liftIO . TIO.putStrLn)
+    inputText = Kleisli (const . liftIO $ TIO.getLine)

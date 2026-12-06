@@ -10,7 +10,7 @@ import Control.Category.Primitive.Bool
 import Control.Category.Primitive.Console
 import Control.Category.Primitive.Extra
 import Control.Category.Primitive.File
-import Control.Category.Primitive.String
+import Control.Category.Primitive.Text
 import Data.Aeson
 import Data.ByteString.Char8              (ByteString)
 import Data.Function.Free.Abstract
@@ -65,29 +65,29 @@ instance FromJSON (PrimsIO () Text) where
 instance PrimitiveBool (FreeFunc PrimsIO) where
     eq = Lift Equal
 
-instance PrimitiveString (FreeFunc PrimsIO) where
-    reverseString = Lift ReverseString
+instance PrimitiveText (FreeFunc PrimsIO) where
+    reverseText = Lift ReverseString
 
 instance PrimitiveConsole (FreeFunc PrimsIO) where
-    outputString = Lift OutputString
-    inputString = Lift InputString
+    outputText = Lift OutputString
+    inputText = Lift InputString
 
 instance PrimitiveExtra (FreeFunc PrimsIO) where
     intToString = Lift IntToString
-    concatString = Lift ConcatString
-    constString s = Lift (ConstString s)
+    concatText = Lift ConcatString
+    constText s = Lift (ConstString s)
 
 instance PrimitiveFile (FreeFunc PrimsIO) where
     readFile' = Lift ReadFile
     writeFile' = Lift WriteFile
 
-instance (PrimitiveBool cat, PrimitiveString cat, PrimitiveConsole cat, PrimitiveExtra cat, PrimitiveFile cat) ⇒ Interpret PrimsIO cat where
+instance (PrimitiveBool cat, PrimitiveText cat, PrimitiveConsole cat, PrimitiveExtra cat, PrimitiveFile cat) ⇒ Interpret PrimsIO cat where
     interpret Equal           = eq
-    interpret ReverseString   = reverseString
-    interpret OutputString    = outputString
-    interpret InputString     = inputString
+    interpret ReverseString   = reverseText
+    interpret OutputString    = outputText
+    interpret InputString     = inputText
     interpret IntToString     = intToString
-    interpret ConcatString    = concatString
-    interpret (ConstString s) = constString s
+    interpret ConcatString    = concatText
+    interpret (ConstString s) = constText s
     interpret ReadFile        = readFile'
     interpret WriteFile       = writeFile'

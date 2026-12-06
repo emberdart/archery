@@ -16,7 +16,7 @@ import Control.Category.Primitive.Console
 import Control.Category.Primitive.Curried
 import Control.Category.Primitive.Extra
 import Control.Category.Primitive.File
-import Control.Category.Primitive.String
+import Control.Category.Primitive.Text
 import Control.Category.Strong
 import Control.Category.Symmetric
 import Data.Code.Python
@@ -121,15 +121,15 @@ spec = parallel . describe "Python" $ do
                 it "not equal" $
                     executeJSONLonghand (eq :: Python (Text, Text) Bool) ("a", "b") `shouldReturn` False
             it "reverses string" $
-                executeJSONLonghand (reverseString :: Python Text Text) "abc" `shouldReturn` "cba"
+                executeJSONLonghand (reverseText :: Python Text Text) "abc" `shouldReturn` "cba"
         describe "primitiveconsole" $ pure ()
         describe "primitive extra" $ do
             it "converts int to string" $
                 executeJSONLonghand (intToString :: Python Int Text) 1 `shouldReturn` "1"
             it "concats string" $
-                executeJSONLonghand (concatString :: Python (Text, Text) Text) ("a", "b") `shouldReturn` "ab"
+                executeJSONLonghand (concatText :: Python (Text, Text) Text) ("a", "b") `shouldReturn` "ab"
             it "returns const string" $ do
-                executeJSONLonghand (constString "a" :: Python () Text) () `shouldReturn` "a"
+                executeJSONLonghand (constText "a" :: Python () Text) () `shouldReturn` "a"
         describe "numeric" $ do
             it "returns const int" $ do
                 executeJSONLonghand (num 1 :: Python () Int) () `shouldReturn` 1
@@ -232,15 +232,15 @@ spec = parallel . describe "Python" $ do
                 it "not equal" $
                     executeJSONImports (eq :: Python (Text, Text) Bool) ("a", "b") `shouldReturn` False
             it "reverses string" $
-                executeJSONImports (reverseString :: Python Text Text) "abc" `shouldReturn` "cba"
+                executeJSONImports (reverseText :: Python Text Text) "abc" `shouldReturn` "cba"
         describe "primitiveconsole" $ pure ()
         describe "primitive extra" $ do
             it "converts int to string" $
                 executeJSONImports (intToString :: Python Int Text) 1 `shouldReturn` "1"
             it "concats string" $
-                executeJSONImports (concatString :: Python (Text, Text) Text) ("a", "b") `shouldReturn` "ab"
+                executeJSONImports (concatText :: Python (Text, Text) Text) ("a", "b") `shouldReturn` "ab"
             it "returns const string" $ do
-                executeJSONImports (constString "a" :: Python () Text) () `shouldReturn` "a"
+                executeJSONImports (constText "a" :: Python () Text) () `shouldReturn` "a"
         describe "numeric" $ do
             it "returns const int" $ do
                 executeJSONImports (num 1 :: Python () Int) () `shouldReturn` 1
@@ -343,15 +343,15 @@ spec = parallel . describe "Python" $ do
                 it "not equal" $
                     executeJSONShorthand (eq :: Python (Text, Text) Bool) ("a", "b") `shouldReturn` False
             it "reverses string" $
-                executeJSONShorthand (reverseString :: Python Text Text) "abc" `shouldReturn` "cba"
+                executeJSONShorthand (reverseText :: Python Text Text) "abc" `shouldReturn` "cba"
         describe "primitiveconsole" $ pure ()
         describe "primitive extra" $ do
             it "converts int to string" $
                 executeJSONShorthand (intToString :: Python Int Text) 1 `shouldReturn` "1"
             it "concats string" $
-                executeJSONShorthand (concatString :: Python (Text, Text) Text) ("a", "b") `shouldReturn` "ab"
+                executeJSONShorthand (concatText :: Python (Text, Text) Text) ("a", "b") `shouldReturn` "ab"
             it "returns const string" $ do
-                executeJSONShorthand (constString "a" :: Python () Text) () `shouldReturn` "a"
+                executeJSONShorthand (constText "a" :: Python () Text) () `shouldReturn` "a"
         describe "numeric" $ do
             it "returns const int" $ do
                 executeJSONShorthand (num 1 :: Python () Int) () `shouldReturn` 1

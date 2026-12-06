@@ -20,7 +20,7 @@ import Control.Category.Primitive.Console
 import Control.Category.Primitive.Curried
 import Control.Category.Primitive.Extra
 import Control.Category.Primitive.File
-import Control.Category.Primitive.String
+import Control.Category.Primitive.Text
 import Control.Category.Strong
 import Control.Category.Symmetric
 import Data.ByteString.Char8                      (ByteString)
@@ -113,15 +113,15 @@ spec = parallel . describe "HS" $ do
                     it "not equal" $
                         executeGHCiLonghand (eq :: HS (Text, Text) Bool) ("a", "b") `shouldReturn` False
                 it "reverses string" $
-                    executeGHCiLonghand (reverseString :: HS Text Text) "abc" `shouldReturn` "cba"
+                    executeGHCiLonghand (reverseText :: HS Text Text) "abc" `shouldReturn` "cba"
             describe "primitiveconsole" $ pure ()
             describe "primitive extra" $ do
                 it "converts int to string" $
                     executeGHCiLonghand (intToString :: HS Int Text) 1 `shouldReturn` "1"
                 it "concats string" $
-                    executeGHCiLonghand (concatString :: HS (Text, Text) Text) ("a", "b") `shouldReturn` "ab"
+                    executeGHCiLonghand (concatText :: HS (Text, Text) Text) ("a", "b") `shouldReturn` "ab"
                 it "returns const string" $ do
-                    executeGHCiLonghand (constString "a" :: HS () Text) () `shouldReturn` "a"
+                    executeGHCiLonghand (constText "a" :: HS () Text) () `shouldReturn` "a"
             xdescribe "primitivefile" $ do
                 it "reads /etc/passwd" $ do
                     executeGHCiLonghand (readFile' :: HS OsPath ByteString) (unsafeEncodeUtf "/etc/passwd") >>= (`shouldSatisfy` ((> 5) . BS.length))
@@ -236,15 +236,15 @@ spec = parallel . describe "HS" $ do
                     it "not equal" $
                         executeGHCiShorthand (eq :: HS (Text, Text) Bool) ("a", "b") `shouldReturn` False
                 it "reverses string" $
-                    executeGHCiShorthand (reverseString :: HS Text Text) "abc" `shouldReturn` "cba"
+                    executeGHCiShorthand (reverseText :: HS Text Text) "abc" `shouldReturn` "cba"
             describe "primitiveconsole" $ pure ()
             describe "primitive extra" $ do
                 it "converts int to string" $
                     executeGHCiShorthand (intToString :: HS Int Text) 1 `shouldReturn` "1"
                 it "concats string" $
-                    executeGHCiShorthand (concatString :: HS (Text, Text) Text) ("a", "b") `shouldReturn` "ab"
+                    executeGHCiShorthand (concatText :: HS (Text, Text) Text) ("a", "b") `shouldReturn` "ab"
                 it "returns const string" $ do
-                    executeGHCiShorthand (constString "a" :: HS () Text) () `shouldReturn` "a"
+                    executeGHCiShorthand (constText "a" :: HS () Text) () `shouldReturn` "a"
             xdescribe "primitivefile" $ do
                 it "reads /etc/passwd" $ do
                     executeGHCiShorthand (readFile' :: HS OsPath ByteString) (unsafeEncodeUtf "/etc/passwd") >>= (`shouldSatisfy` ((> 5) . BS.length))
@@ -359,15 +359,15 @@ spec = parallel . describe "HS" $ do
                     it "not equal" $
                         executeGHCiImports (eq :: HS (Text, Text) Bool) ("a", "b") `shouldReturn` False
                 it "reverses string" $
-                    executeGHCiImports (reverseString :: HS Text Text) "abc" `shouldReturn` "cba"
+                    executeGHCiImports (reverseText :: HS Text Text) "abc" `shouldReturn` "cba"
             describe "primitiveconsole" $ pure ()
             describe "primitive extra" $ do
                 it "converts int to string" $
                     executeGHCiImports (intToString :: HS Int Text) 1 `shouldReturn` "1"
                 it "concats string" $
-                    executeGHCiImports (concatString :: HS (Text, Text) Text) ("a", "b") `shouldReturn` "ab"
+                    executeGHCiImports (concatText :: HS (Text, Text) Text) ("a", "b") `shouldReturn` "ab"
                 it "returns const string" $ do
-                    executeGHCiImports (constString "a" :: HS () Text) () `shouldReturn` "a"
+                    executeGHCiImports (constText "a" :: HS () Text) () `shouldReturn` "a"
             xdescribe "primitivefile" $ do
                 it "reads /etc/passwd" $ do
                     executeGHCiImports (readFile' :: HS OsPath ByteString) (unsafeEncodeUtf "/etc/passwd") >>= (`shouldSatisfy` ((> 5) . BS.length))
@@ -483,15 +483,15 @@ spec = parallel . describe "HS" $ do
     --                 it "not equal" $
     --                     executeJSONLonghand (eq :: HS (Text, Text) Bool) ("a", "b") `shouldReturn` False
     --             it "reverses string" $
-    --                 executeJSONLonghand (reverseString :: HS Text Text) "abc" `shouldReturn` "cba"
+    --                 executeJSONLonghand (reverseText :: HS Text Text) "abc" `shouldReturn` "cba"
     --         describe "primitiveconsole" $ pure ()
     --         describe "primitive extra" $ do
     --             it "converts int to string" $
     --                 executeJSONLonghand (intToString :: HS Int Text) 1 `shouldReturn` "1"
     --             it "concats string" $
-    --                 executeJSONLonghand (concatString :: HS (Text, Text) Text) ("a", "b") `shouldReturn` "ab"
+    --                 executeJSONLonghand (concatText :: HS (Text, Text) Text) ("a", "b") `shouldReturn` "ab"
     --             it "returns const string" $ do
-    --                 executeJSONLonghand (constString "a" :: HS () Text) () `shouldReturn` "a"
+    --                 executeJSONLonghand (constText "a" :: HS () Text) () `shouldReturn` "a"
     --         describe "primitivefile" $ do
     --             it "reads /etc/passwd" $ do
     --                 executeJSONLonghand (readFile' :: HS OsPath ByteString) (unsafeEncodeUtf "/etc/passwd") >>= (`shouldSatisfy` ((> 5) . BS.length))
@@ -606,15 +606,15 @@ spec = parallel . describe "HS" $ do
     --                 it "not equal" $
     --                     executeJSONShorthand (eq :: HS (Text, Text) Bool) ("a", "b") `shouldReturn` False
     --             it "reverses string" $
-    --                 executeJSONShorthand (reverseString :: HS Text Text) "abc" `shouldReturn` "cba"
+    --                 executeJSONShorthand (reverseText :: HS Text Text) "abc" `shouldReturn` "cba"
     --         describe "primitiveconsole" $ pure ()
     --         describe "primitive extra" $ do
     --             it "converts int to string" $
     --                 executeJSONShorthand (intToString :: HS Int Text) 1 `shouldReturn` "1"
     --             it "concats string" $
-    --                 executeJSONShorthand (concatString :: HS (Text, Text) Text) ("a", "b") `shouldReturn` "ab"
+    --                 executeJSONShorthand (concatText :: HS (Text, Text) Text) ("a", "b") `shouldReturn` "ab"
     --             it "returns const string" $ do
-    --                 executeJSONShorthand (constString "a" :: HS () Text) () `shouldReturn` "a"
+    --                 executeJSONShorthand (constText "a" :: HS () Text) () `shouldReturn` "a"
     --         describe "primitivefile" $ do
     --             it "reads /etc/passwd" $ do
     --                 executeJSONShorthand (readFile' :: HS OsPath ByteString) (unsafeEncodeUtf "/etc/passwd") >>= (`shouldSatisfy` ((> 5) . BS.length))
@@ -729,15 +729,15 @@ spec = parallel . describe "HS" $ do
     --     --             it "not equal" $
     --     --                 executeJSONImports (eq :: HS (Text, Text) Bool) ("a", "b") `shouldReturn` False
     --     --         it "reverses string" $
-    --     --             executeJSONImports (reverseString :: HS Text Text) "abc" `shouldReturn` "cba"
+    --     --             executeJSONImports (reverseText :: HS Text Text) "abc" `shouldReturn` "cba"
     --     --     describe "primitiveconsole" $ pure ()
     --     --     describe "primitive extra" $ do
     --     --         it "converts int to string" $
     --     --             executeJSONImports (intToString :: HS Int Text) 1 `shouldReturn` "1"
     --     --         it "concats string" $
-    --     --             executeJSONImports (concatString :: HS (Text, Text) Text) ("a", "b") `shouldReturn` "ab"
+    --     --             executeJSONImports (concatText :: HS (Text, Text) Text) ("a", "b") `shouldReturn` "ab"
     --     --         it "returns const string" $ do
-    --     --             executeJSONImports (constString "a" :: HS () Text) () `shouldReturn` "a"
+    --     --             executeJSONImports (constText "a" :: HS () Text) () `shouldReturn` "a"
     --     --     describe "primitivefile" $ do
     --     --         it "reads /etc/passwd" $ do
     --     --             executeJSONImports (readFile' :: HS OsPath ByteString) (unsafeEncodeUtf "/etc/passwd") >>= (`shouldSatisfy` ((> 5) . BS.length))

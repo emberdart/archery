@@ -19,7 +19,7 @@ import Control.Category.Primitive.Console
 import Control.Category.Primitive.Curried
 import Control.Category.Primitive.Extra
 import Control.Category.Primitive.File
-import Control.Category.Primitive.String
+import Control.Category.Primitive.Text
 import Control.Category.Strong
 import Control.Category.Symmetric
 import Control.Monad.IO.Class
@@ -74,12 +74,12 @@ instance (Generic cat, IsString cat) ⇒ Symmetric cat where
 instance (Generic cat, IsString cat) ⇒ PrimitiveBool cat where
     eq = "eq"
 
-instance (Generic cat, IsString cat) ⇒ PrimitiveString cat where
-    reverseString = "reverseString"
+instance (Generic cat, IsString cat) ⇒ PrimitiveText cat where
+    reverseText = "reverseText"
 
 instance (Generic cat, IsString cat) ⇒ PrimitiveConsole cat where
-    outputString = "outputString"
-    inputString = "inputString"
+    outputText = "outputText"
+    inputText = "inputText"
 
 instance (Generic cat, IsString cat, Apply cat) ⇒ Numeric cat where
     num n = apply "num" (BSL.pack (show n))

@@ -2,7 +2,7 @@ module Data.PrimsIOSpec (spec) where
 
 import Control.Category.Interpret
 import Control.Category.Primitive.Bool
-import Control.Category.Primitive.String
+import Control.Category.Primitive.Text
 import Data.Aeson
 import Data.Char
 import Data.Text                         qualified as T
@@ -25,7 +25,7 @@ import Control.Arrow
 
 prop_ReverseStringIsCorrectViaEncodeDecodeInterpret ∷ Text → Property
 prop_ReverseStringIsCorrectViaEncodeDecodeInterpret t = T.length t > 1 && T.all (\c -> notElem c "$" && isPrint c && isAscii c) t ==> withNumTests 200 $ do
-    expected <- runKleisli reverseString t
+    expected <- runKleisli reverseText t
     let Just fn = decode (encode (ReverseString :: PrimsIO Text Text)) :: Maybe (PrimsIO Text Text)
     result <- runKleisli (interpret fn) t
     result `shouldBe` expected
@@ -41,7 +41,7 @@ spec ∷ Spec
 spec = parallel . describe "Data.PrimsIO" $ do
     -- needs a better gen
     xdescribe "execution isomorphism" $ do
-        prop "reverseString is correct" prop_ReverseStringIsCorrectViaEncodeDecodeInterpret
+        prop "reverseText is correct" prop_ReverseStringIsCorrectViaEncodeDecodeInterpret
         prop "equal is correct" prop_EqualIsCorrectViaEncodeDecodeInterpret
     describe "JSON isomorphism" $ do
         it "ReverseString is isomorphic to its JSON representation" $

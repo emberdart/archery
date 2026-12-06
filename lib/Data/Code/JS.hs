@@ -27,7 +27,7 @@ import Control.Category.Primitive.Bool
 import Control.Category.Primitive.Console
 import Control.Category.Primitive.Extra
 import Control.Category.Primitive.File
-import Control.Category.Primitive.String
+import Control.Category.Primitive.Text
 import Control.Category.Strong
 import Control.Category.Symmetric
 import Control.Exception                        hiding (bracket)
@@ -524,12 +524,12 @@ instance PrimitiveBool JS where
     }
 
 instance PrimitiveConsole JS where
-    outputString = JS $ Code {
+    outputText = JS $ Code {
         _externalImports = [],
         _internalImports = [
             ("control/category/primitive/console", [
                 Function {
-                    _name = "outputString",
+                    _name = "outputText",
                     _typeFrom = "string",
                     _typeTo = "void",
                     _fnShorthand = "console.log",
@@ -537,15 +537,15 @@ instance PrimitiveConsole JS where
                 }
             ])
         ],
-        _shorthand = "outputString",
+        _shorthand = "outputText",
         _longhand = "console.log"
     }
-    inputString = JS $ Code {
+    inputText = JS $ Code {
         _externalImports = [],
         _internalImports = [
             ("control/category/primitive/console", [
                 Function {
-                    _name = "inputString",
+                    _name = "inputText",
                     _typeFrom = "void",
                     _typeTo = "string",
                     _fnShorthand = "x => { throw new Error(\"TODO Node or browser?\"); }",
@@ -553,7 +553,7 @@ instance PrimitiveConsole JS where
                 }
             ])
         ],
-        _shorthand = "inputString",
+        _shorthand = "inputText",
         _longhand = "TODO Node or browser?"
     }
 
@@ -575,12 +575,12 @@ instance PrimitiveExtra JS where
         _shorthand = "intToString",
         _longhand = "String"
     }
-    concatString = JS $ Code {
+    concatText = JS $ Code {
         _externalImports = [],
         _internalImports = [
             ("control/category/primitive/extra", [
                 Function {
-                    _name = "concatString",
+                    _name = "concatText",
                     _typeFrom = "[string, string]",
                     _typeTo = "string",
                     _fnShorthand = "([a, b]) => a + b",
@@ -589,10 +589,10 @@ instance PrimitiveExtra JS where
                 ]
             )
             ],
-        _shorthand = "concatString",
+        _shorthand = "concatText",
         _longhand = "([a, b]) => a + b"
     }
-    constString s = JS $ Code {
+    constText s = JS $ Code {
         _externalImports = [],
         _internalImports = [],
         _shorthand = "_x => \"" <> BSL.fromStrict (TE.encodeUtf8 s) <> "\"",
@@ -639,13 +639,13 @@ instance PrimitiveFile JS where
         _longhand = "x => writeFileSync(x[0], x[1])"
     }
 
-instance PrimitiveString JS where
-    reverseString = JS $ Code {
+instance PrimitiveText JS where
+    reverseText = JS $ Code {
         _externalImports = [],
         _internalImports = [
             ("control/category/primitive/string", [
                 Function {
-                    _name = "reverseString",
+                    _name = "reverseText",
                     _typeFrom = "string",
                     _typeTo = "string",
                     _fnShorthand = "x => x.split('').reverse().join('')",
@@ -654,7 +654,7 @@ instance PrimitiveString JS where
                 ]
             )
             ],
-        _shorthand = "reverseString",
+        _shorthand = "reverseText",
         _longhand = "x => x.split('').reverse().join('')"
     }
 

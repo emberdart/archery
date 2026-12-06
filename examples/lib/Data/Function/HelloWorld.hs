@@ -9,4 +9,4 @@ import Control.Category.Primitive.Extra
 import Prelude                            hiding (id, (.))
 
 helloWorld ∷ (Category cat, PrimitiveConsole cat, PrimitiveExtra cat) ⇒ cat () ()
-helloWorld = outputString . constString "Hello, World!\\n"
+helloWorld = outputText . constText "Hello, World!\\n"

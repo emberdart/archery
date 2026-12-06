@@ -12,22 +12,22 @@ import Control.Category.Primitive.Bool
 
 monadicIOThing :: (PrimitiveConsole cat, ArrowApply cat, Monad (ArrowMonad cat)) => cat () ()
 monadicIOThing = do
-    askName <- constString "Please enter your name."
-    outputString askName
-    name <- inputString
-    outputString (constString "And your password:")
-    pwd <- inputString
-    when (eq (str, "pwd123")) $ outputString (concatString (concatString (constString "Wonderful! You're in, ", name), constString "!"))
-    unless (eq (str, "pwd123")) $ outputString (concatString (concatString (constString "Oh no! You're wrong, ", name), constString "!"))
+    askName <- constText "Please enter your name."
+    outputText askName
+    name <- inputText
+    outputText (constText "And your password:")
+    pwd <- inputText
+    when (eq (str, "pwd123")) $ outputText (concatText (concatText (constText "Wonderful! You're in, ", name), constText "!"))
+    unless (eq (str, "pwd123")) $ outputText (concatText (concatText (constText "Oh no! You're wrong, ", name), constText "!"))
 
 monadicThing :: (Monad (ArrowMonad cat)) => cat () Text
 monadicThing = do
-    pwd <- constString "pwd123"
-    end <- constString "!"
+    pwd <- constText "pwd123"
+    end <- constText "!"
     when (eq (pwd, "pwd123")) $ do
-        start <- constString "Wonderful! You're in, "
-        let middle = concatString (start, pwd)
-        let ret = concatString (middle, end)
+        start <- constText "Wonderful! You're in, "
+        let middle = concatText (start, pwd)
+        let ret = concatText (middle, end)
         pure ret
     unless (eq (str, "pwd123")) $ do
-        pure $ concatString (concatString (constString "Oh no! You're wrong, ", name), constString "!")
+        pure $ concatText (concatText (constText "Oh no! You're wrong, ", name), constText "!")
