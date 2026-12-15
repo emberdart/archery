@@ -597,6 +597,57 @@ instance PrimitiveFile Python where
         _shorthand = "writeFile'",
         _longhand = "lambda x: Path(x[0]).write_text(x[1])"
     }
+    textToFilename = Python $ Code {
+        _externalImports = [],
+        _internalImports = [
+            ("Control\\Category\\Primitive\\File", [
+                Function {
+                    _name = "textToFilename",
+                    _typeFrom = "string",
+                    _typeTo = "string",
+                    _fnShorthand = "lambda x: x",
+                    _fnLonghand = "lambda x: x"
+                }
+                ]
+            )
+            ],
+        _shorthand = "textToFilename",
+        _longhand = "lambda x: x"
+    }
+    fileToText = Python $ Code {
+        _externalImports = [],
+        _internalImports = [
+            ("Control\\Category\\Primitive\\File", [
+                Function {
+                    _name = "fileToText",
+                    _typeFrom = "string",
+                    _typeTo = "string",
+                    _fnShorthand = "lambda x: x",
+                    _fnLonghand = "lambda x: x"
+                }
+                ]
+            )
+            ],
+        _shorthand = "fileToText",
+        _longhand = "lambda x: x"
+    }
+    textToFile = Python $ Code {
+        _externalImports = [],
+        _internalImports = [
+            ("Control\\Category\\Primitive\\File", [
+                Function {
+                    _name = "textToFile",
+                    _typeFrom = "string",
+                    _typeTo = "string",
+                    _fnShorthand = "lambda x: x",
+                    _fnLonghand = "lambda x: x"
+                }
+                ]
+            )
+            ],
+        _shorthand = "textToFile",
+        _longhand = "lambda x: x"
+    }
 
 instance PrimitiveText Python where
     reverseText = Python $ Code {

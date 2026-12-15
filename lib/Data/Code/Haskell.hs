@@ -678,7 +678,14 @@ instance PrimitiveFile HS where
         _externalImports = [
             ("Control.Arrow", ["Kleisli(..)"]),
             ("Control.Category", ["(.)"]),
-            ("Control.Monad.IO.Class", ["liftIO"])
+            ("Control.Monad.IO.Class", ["liftIO"]),
+            ("Data.ByteString.Char8", ["ByteString"]),
+            ("Data.Text", ["Text"]),
+            ("Data.Text qualified as T", []),
+            ("Data.Text.Encoding qualified as TE", []),
+            ("System.OsPath qualified as OS", []),
+            ("System.OsPath.Types", []),
+            ("System.File.OsPath qualified as OSP", [])
         ],
         _internalImports = [
             ("Control.Category.Primitive.File", [
@@ -686,8 +693,8 @@ instance PrimitiveFile HS where
                     _name = "readFile'",
                     _typeFrom = "String",
                     _typeTo = "IO String",
-                    _fnShorthand = "(Kleisli $ liftIO . readFile)",
-                    _fnLonghand = "(Kleisli $ liftIO . readFile)"
+                    _fnShorthand = "(Kleisli $ liftIO . OSP.readFile)",
+                    _fnLonghand = "(Kleisli $ liftIO . OSP.readFile)"
                 }
                 ]
             )
@@ -699,7 +706,14 @@ instance PrimitiveFile HS where
         _externalImports = [
             ("Control.Arrow", ["Kleisli(..)"]),
             ("Control.Category", ["(.)"]),
-            ("Control.Monad.IO.Class", ["liftIO"])
+            ("Control.Monad.IO.Class", ["liftIO"]),
+            ("Data.ByteString.Char8", ["ByteString"]),
+            ("Data.Text", ["Text"]),
+            ("Data.Text qualified as T", []),
+            ("Data.Text.Encoding qualified as TE", []),
+            ("System.OsPath qualified as OS", []),
+            ("System.OsPath.Types", []),
+            ("System.File.OsPath qualified as OSP", [])
         ],
         _internalImports = [
             ("Control.Category.Primitive.File", [
@@ -707,14 +721,98 @@ instance PrimitiveFile HS where
                     _name = "writeFile'",
                     _typeFrom = "(String, String)",
                     _typeTo = "IO ()",
-                    _fnShorthand = "(Kleisli $ liftIO . uncurry writeFile)",
-                    _fnLonghand = "(Kleisli $ liftIO . uncurry writeFile)"
+                    _fnShorthand = "(Kleisli $ liftIO . uncurry OSP.writeFile)",
+                    _fnLonghand = "(Kleisli $ liftIO . uncurry OSP.writeFile)"
                 }
                 ]
             )
             ],
         _shorthand = "writeFile'",
         _longhand = "(Kleisli $ liftIO . uncurry writeFile)"
+    }
+    textToFilename = HS $ Code {
+        _externalImports = [
+            ("Control.Arrow", ["Kleisli(..)"]),
+            ("Control.Category", ["(.)"]),
+            ("Control.Monad.IO.Class", ["liftIO"]),
+            ("Data.ByteString.Char8", ["ByteString"]),
+            ("Data.Text", ["Text"]),
+            ("Data.Text qualified as T", []),
+            ("Data.Text.Encoding qualified as TE", []),
+            ("System.OsPath qualified as OS", []),
+            ("System.OsPath.Types", []),
+            ("System.File.OsPath qualified as OSP", [])
+        ],
+        _internalImports = [
+            ("Control.Category.Primitive.File", [
+                Function {
+                    _name = "textToFilename",
+                    _typeFrom = "Text",
+                    _typeTo = "OsPath",
+                    _fnShorthand = "(Kleisli $ liftIO . pure . T.unpack)",
+                    _fnLonghand = "(Kleisli $ liftIO . pure . T.unpack)"
+                }
+                ]
+            )
+            ],
+        _shorthand = "textToFilename",
+        _longhand = "(Kleisli $ liftIO . TIO.unpack)"
+    }
+    fileToText = HS $ Code {
+        _externalImports = [
+            ("Control.Arrow", ["Kleisli(..)"]),
+            ("Control.Category", ["(.)"]),
+            ("Control.Monad.IO.Class", ["liftIO"]),
+            ("Data.ByteString.Char8", ["ByteString"]),
+            ("Data.Text", ["Text"]),
+            ("Data.Text qualified as T", []),
+            ("Data.Text.Encoding qualified as TE", []),
+            ("System.OsPath qualified as OS", []),
+            ("System.OsPath.Types", []),
+            ("System.File.OsPath qualified as OSP", [])
+        ],
+        _internalImports = [
+            ("Control.Category.Primitive.File", [
+                Function {
+                    _name = "fileToText",
+                    _typeFrom = "ByteString",
+                    _typeTo = "Text",
+                    _fnShorthand = "(Kleisli $ liftIO . pure . OS.unsafeEncodeUtf . T.unpack)",
+                    _fnLonghand = "(Kleisli $ liftIO . pure . OS.unsafeEncodeUtf . T.unpack)"
+                }
+                ]
+            )
+            ],
+        _shorthand = "fileToText",
+        _longhand = "(Kleisli $ liftIO . OS.unsafeEncodeUtf . T.unpack)"
+    }
+    textToFile = HS $ Code {
+        _externalImports = [
+            ("Control.Arrow", ["Kleisli(..)"]),
+            ("Control.Category", ["(.)"]),
+            ("Control.Monad.IO.Class", ["liftIO"]),
+            ("Data.ByteString.Char8", ["ByteString"]),
+            ("Data.Text", ["Text"]),
+            ("Data.Text qualified as T", []),
+            ("Data.Text.Encoding qualified as TE", []),
+            ("System.OsPath qualified as OS", []),
+            ("System.OsPath.Types", []),
+            ("System.File.OsPath qualified as OSP", [])
+        ],
+        _internalImports = [
+            ("Control.Category.Primitive.File", [
+                Function {
+                    _name = "textToFile",
+                    _typeFrom = "ByteString",
+                    _typeTo = "Text",
+                    _fnShorthand = "(Kleisli $ liftIO . pure . TE.encodeUtf8)",
+                    _fnLonghand = "(Kleisli $ liftIO . pure . TE.encodeUtf8)"
+                }
+                ]
+            )
+            ],
+        _shorthand = "textToFile",
+        _longhand = "(Kleisli $ liftIO . TE.encodeUtf8)"
     }
 
 instance PrimitiveText HS where

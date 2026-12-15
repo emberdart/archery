@@ -27,6 +27,9 @@ data PrimsIO a b where
     ConstString :: Text -> PrimsIO a Text
     ReadFile :: PrimsIO OsPath ByteString
     WriteFile :: PrimsIO (OsPath, ByteString) ()
+    TextToFilename :: PrimsIO Text OsPath
+    FileToText :: PrimsIO ByteString Text
+    TextToFile :: PrimsIO Text ByteString
 
 deriving instance Eq (PrimsIO a b)
 deriving instance Show (PrimsIO a b)
@@ -41,6 +44,9 @@ instance ToJSON (PrimsIO a b) where
     toJSON Equal           = String "Equal"
     toJSON ReverseString   = String "ReverseString"
     toJSON ReadFile        = String "ReadFile"
+    toJSON TextToFilename  = String "TextToFilename"
+    toJSON FileToText      = String "FileToText"
+    toJSON TextToFile      = String "TextToFile"
 
 instance FromJSON (PrimsIO Text Text) where
     parseJSON (String "ReverseString") = pure ReverseString
@@ -80,6 +86,9 @@ instance PrimitiveExtra (FreeFunc PrimsIO) where
 instance PrimitiveFile (FreeFunc PrimsIO) where
     readFile' = Lift ReadFile
     writeFile' = Lift WriteFile
+    textToFilename = Lift TextToFilename
+    fileToText = Lift FileToText
+    textToFile = Lift TextToFile
 
 instance (PrimitiveBool cat, PrimitiveText cat, PrimitiveConsole cat, PrimitiveExtra cat, PrimitiveFile cat) ⇒ Interpret PrimsIO cat where
     interpret Equal           = eq
@@ -91,3 +100,6 @@ instance (PrimitiveBool cat, PrimitiveText cat, PrimitiveConsole cat, PrimitiveE
     interpret (ConstString s) = constText s
     interpret ReadFile        = readFile'
     interpret WriteFile       = writeFile'
+    interpret TextToFilename  = textToFilename
+    interpret FileToText      = fileToText
+    interpret TextToFile      = textToFile

@@ -638,6 +638,60 @@ instance PrimitiveFile JS where
         _shorthand = "writeFile'",
         _longhand = "x => writeFileSync(x[0], x[1])"
     }
+    textToFilename = JS $ Code {
+        _externalImports = [
+        ],
+        _internalImports = [
+            ("control/category/primitive/file", [
+                Function {
+                    _name = "textToFilename",
+                    _typeFrom = "string",
+                    _typeTo = "string",
+                    _fnShorthand = "x => x",
+                    _fnLonghand = "x => x"
+                }
+                ]
+            )
+            ],
+        _shorthand = "textToFilename",
+        _longhand = "x => x"
+    }
+    fileToText = JS $ Code {
+        _externalImports = [
+        ],
+        _internalImports = [
+            ("control/category/primitive/file", [
+                Function {
+                    _name = "fileToText",
+                    _typeFrom = "string",
+                    _typeTo = "string",
+                    _fnShorthand = "x => x",
+                    _fnLonghand = "x => x"
+                }
+                ]
+            )
+            ],
+        _shorthand = "fileToText",
+        _longhand = "x => x"
+    }
+    textToFile = JS $ Code {
+        _externalImports = [
+        ],
+        _internalImports = [
+            ("control/category/primitive/file", [
+                Function {
+                    _name = "textToFile",
+                    _typeFrom = "string",
+                    _typeTo = "string",
+                    _fnShorthand = "x => x",
+                    _fnLonghand = "x => x"
+                }
+                ]
+            )
+            ],
+        _shorthand = "textToFile",
+        _longhand = "x => x"
+    }
 
 instance PrimitiveText JS where
     reverseText = JS $ Code {

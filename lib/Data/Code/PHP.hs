@@ -603,6 +603,57 @@ instance PrimitiveFile PHP where
         _shorthand = "$writeFile'",
         _longhand = "fn($x) => file_put_contents($x[0], $x[1])"
     }
+    textToFilename = PHP $ Code {
+        _externalImports = [],
+        _internalImports = [
+            ("Control\\Category\\Primitive\\File", [
+                Function {
+                    _name = "textToFilename",
+                    _typeFrom = "string",
+                    _typeTo = "string",
+                    _fnShorthand = "fn($x) => $x",
+                    _fnLonghand = "fn($x) => $x"
+                }
+                ]
+            )
+            ],
+        _shorthand = "$textToFilename",
+        _longhand = "fn($x) => $x"
+    }
+    fileToText = PHP $ Code {
+        _externalImports = [],
+        _internalImports = [
+            ("Control\\Category\\Primitive\\File", [
+                Function {
+                    _name = "fileToText",
+                    _typeFrom = "string",
+                    _typeTo = "string",
+                    _fnShorthand = "fn($x) => $x",
+                    _fnLonghand = "fn($x) => $x"
+                }
+                ]
+            )
+            ],
+        _shorthand = "$fileToText",
+        _longhand = "fn($x) => $x"
+    }
+    textToFile = PHP $ Code {
+        _externalImports = [],
+        _internalImports = [
+            ("Control\\Category\\Primitive\\File", [
+                Function {
+                    _name = "textToFile",
+                    _typeFrom = "string",
+                    _typeTo = "string",
+                    _fnShorthand = "fn($x) => $x",
+                    _fnLonghand = "fn($x) => $x"
+                }
+                ]
+            )
+            ],
+        _shorthand = "$textToFile",
+        _longhand = "fn($x) => $x"
+    }
 
 instance PrimitiveText PHP where
     reverseText = PHP $ Code {

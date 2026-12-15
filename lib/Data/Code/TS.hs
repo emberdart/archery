@@ -632,6 +632,60 @@ instance PrimitiveFile TS where
         _shorthand = "writeFile'",
         _longhand = "x => writeFileSync(x[0], x[1])"
     }
+    textToFilename = TS $ Code {
+        _externalImports = [
+        ],
+        _internalImports = [
+            ("control/category/primitive/file", [
+                Function {
+                    _name = "textToFilename",
+                    _typeFrom = "string",
+                    _typeTo = "string",
+                    _fnShorthand = "x => x",
+                    _fnLonghand = "x => x"
+                }
+                ]
+            )
+            ],
+        _shorthand = "textToFilename",
+        _longhand = "x => x"
+    }
+    fileToText = TS $ Code {
+        _externalImports = [
+        ],
+        _internalImports = [
+            ("control/category/primitive/file", [
+                Function {
+                    _name = "fileToText",
+                    _typeFrom = "string",
+                    _typeTo = "string",
+                    _fnShorthand = "x => x",
+                    _fnLonghand = "x => x"
+                }
+                ]
+            )
+            ],
+        _shorthand = "fileToText",
+        _longhand = "x => x"
+    }
+    textToFile = TS $ Code {
+        _externalImports = [
+        ],
+        _internalImports = [
+            ("control/category/primitive/file", [
+                Function {
+                    _name = "textToFile",
+                    _typeFrom = "string",
+                    _typeTo = "string",
+                    _fnShorthand = "x => x",
+                    _fnLonghand = "x => x"
+                }
+                ]
+            )
+            ],
+        _shorthand = "textToFile",
+        _longhand = "x => x"
+    }
 
 instance PrimitiveText TS where
     reverseText = TS $ Code {

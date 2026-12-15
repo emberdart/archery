@@ -7,6 +7,9 @@ import Control.Arrow          (Kleisli (..))
 import Control.Monad.IO.Class
 import Data.ByteString.Char8 (ByteString)
 import Data.Text (Text)
+import Data.Text qualified as T
+import Data.Text.Encoding qualified as TE
+import System.OsPath qualified as OS
 import System.OsPath.Types
 import System.File.OsPath qualified as OSP
 
@@ -20,6 +23,6 @@ class PrimitiveFile cat where
 instance (MonadIO m) ⇒ PrimitiveFile (Kleisli m) where
     readFile' = Kleisli $ liftIO . OSP.readFile'
     writeFile' = Kleisli $ liftIO . uncurry OSP.writeFile'
-    textToFilename = Kleisli $ undefined
-    fileToText = Kleisli $ undefined
-    textToFile = Kleisli $ undefined
+    textToFilename = Kleisli $ liftIO . pure . OS.unsafeEncodeUtf . T.unpack
+    fileToText = Kleisli $ liftIO . pure . TE.decodeUtf8
+    textToFile = Kleisli $ liftIO . pure . TE.encodeUtf8
